@@ -1,0 +1,6 @@
+{
+  "name": "iOS Notes",
+  "description": "A premium iOS-inspired Notes application featuring folder organization, interactive checklists, rich text formatting, sketches, voice memos with AI transcription, secure locks, and global sync setups.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

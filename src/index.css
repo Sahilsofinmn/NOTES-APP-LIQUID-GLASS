@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --color-apple-yellow: #dfaf6f;
+  --color-apple-yellow-dark: #b8905b;
+  --color-apple-bg: #f3f3f6;
+  --color-apple-editor-bg: #fbfbfd;
+  --color-apple-text-dark: #1c1c1e;
+  --color-apple-text-gray: #8e8e93;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Base custom styles to recreate official Apple Notes material */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f3f3f5;
+  color: #1c1c1e;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Paper light style: Soft warm-white organic finish */
+.paper-light {
+  background-color: #faf8f5;
+  background-image: 
+    radial-gradient(#e5dec9 0.75px, transparent 0.75px), 
+    radial-gradient(#e5dec9 0.75px, #faf8f5 0.75px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Paper dark style: Elegant modern graphite texture */
+.paper-dark {
+  background-color: #1a1a1c;
+  background-image: 
+    radial-gradient(#2d2d30 0.75px, transparent 0.75px), 
+    radial-gradient(#2d2d30 0.75px, #1a1a1c 0.75px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Liquid glass classes */
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.glass-panel-dark {
+  background: rgba(44, 44, 46, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Invisible iOS native-like scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Checklist active state animations */
+.checklist-style li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.checklist-style input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #dfaf6f;
+  border-radius: 50%;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.checklist-style input[type="checkbox"]:checked {
+  background-color: #dfaf6f;
+  border-color: #dfaf6f;
+  transform: scale(1.05);
+}
+
+.checklist-style input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  top: 3px;
+  left: 6px;
+}
+
+/* Pulse animation for record indicators */
+@keyframes voice-ripple {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+.audio-ripple {
+  animation: voice-ripple 1.5s infinite ease-out;
+}
